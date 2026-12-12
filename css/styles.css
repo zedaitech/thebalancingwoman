@@ -530,13 +530,45 @@ button {
 .site-header__logo {
   display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   margin-right: auto;
 }
 
 .site-header__logo img {
   width: auto;
-  height: 40px;
+  height: 36px;
+}
+
+/* YogaHamsia partner mark: taller than the wordmark because it is square with small lettering */
+.site-header__logo .site-header__partner {
+  height: 50px;
+}
+
+.site-header__divider {
+  flex: none;
+  width: 1px;
+  height: 32px;
+  background: var(--hairline);
+}
+
+/* Small phones: keep both logos, the Enquire button and the menu on one line */
+@media (max-width: 24.9rem) {
+  .site-header__logo {
+    gap: 8px;
+  }
+
+  .site-header__logo img {
+    height: 30px;
+  }
+
+  .site-header__logo .site-header__partner {
+    height: 44px;
+  }
+
+  .site-header__divider {
+    height: 26px;
+  }
 }
 
 .nav-toggle {
@@ -622,8 +654,20 @@ button {
 }
 
 @media (min-width: 60rem) {
+  .site-header__logo {
+    gap: 20px;
+  }
+
   .site-header__logo img {
     height: 52px;
+  }
+
+  .site-header__logo .site-header__partner {
+    height: 66px;
+  }
+
+  .site-header__divider {
+    height: 44px;
   }
 
   .site-header__inner {
@@ -919,10 +963,16 @@ button {
   margin-top: clamp(24px, 3vw, 40px);
 }
 
+/* flex: none keeps the photo round when the caption beside it is long */
+.quote__photo {
+  flex: none;
+}
+
 .quote__photo img {
   width: 64px;
   height: 64px;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .quote__name {
@@ -1407,8 +1457,8 @@ button {
 
 .numbers__item {
   display: flex;
-  flex-direction: column-reverse;
-  padding-block: 20px;
+  flex-direction: column;
+  padding-block: 24px;
   border-top: 1px solid var(--hairline-on-dark);
 }
 
@@ -1426,7 +1476,8 @@ button {
 }
 
 .numbers__figure {
-  margin: 0;
+  order: -1; /* number first visually; the <dt> stays first for screen readers */
+  margin: 0 0 12px;
   font-family: var(--font-serif);
   font-optical-sizing: auto;
   font-size: var(--fs-stat);
@@ -1434,10 +1485,34 @@ button {
   line-height: 1.1;
 }
 
+.numbers__note {
+  margin: 18px 0 0;
+}
+
+.numbers__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numbers__tags li {
+  padding: 6px 11px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--on-dark-muted);
+  white-space: nowrap;
+}
+
 @media (min-width: 48rem) {
   .numbers__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--column-gap);
+    row-gap: 56px;
   }
 
   .numbers__item,
@@ -1446,6 +1521,17 @@ button {
     padding: 0 0 0 var(--column-gap);
     border-top: 0;
     border-left: 1px solid var(--hairline-on-dark);
+  }
+}
+
+@media (min-width: 64rem) {
+  .numbers__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .numbers__figure {
+    font-size: clamp(3.25rem, 1.2rem + 3.6vw, 5.25rem);
   }
 }
 
@@ -1641,8 +1727,90 @@ button {
   transform: translateY(-4px);
 }
 
+/* Reels: 4:5 tiles under the photos, linking out to Instagram */
+.reels__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.reel {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.reel__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.reel__media .photo,
+.reel__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.reel__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(18 18 18 / .6);
+  color: var(--paper);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.reel__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.5vw, 64px);
+  height: clamp(48px, 4.5vw, 64px);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  box-shadow: 0 0 0 2px var(--paper);
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms var(--ease);
+}
+
+.reel__title {
+  display: block;
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.reel:hover .reel__media {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
+}
+
+.reel:hover .reel__play {
+  background: var(--red-dark);
+}
+
+.reel:hover .reel__title {
+  color: var(--red);
+}
+
 @media (min-width: 48rem) {
-  .instagram__grid {
+  .instagram__grid,
+  .reels__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -1765,7 +1933,8 @@ button {
   }
 
   .card:hover,
-  .instagram__tile:hover {
+  .instagram__tile:hover,
+  .reel:hover .reel__media {
     transform: none;
   }
 }
@@ -1911,11 +2080,98 @@ button {
 }
 
 .badge-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: clamp(24px, 2.4vw, 32px);
+  overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   background: var(--paper);
+}
+
+/* Certificate shown like a framed print on a soft mat */
+.badge-card__cert {
+  display: block;
+  padding: 16px;
+  border-bottom: 1px solid rgb(18 18 18 / 0.08);
+  background: #F1ECE8;
+}
+
+.badge-card__cert img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.414 / 1;
+  object-fit: contain;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(18 18 18 / 0.08), 0 6px 16px rgb(18 18 18 / 0.08);
+  transition: transform 250ms var(--ease);
+}
+
+.badge-card__cert:hover img {
+  transform: scale(1.02);
+}
+
+.badge-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 24px);
+}
+
+.badge-card__view {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--red);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.badge-card__view:hover {
+  color: var(--red-dark);
+}
+
+/* Full-size certificate viewer */
+.lightbox {
+  width: min(1100px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgb(18 18 18 / 0.85);
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .badge-card__icon {
@@ -2111,6 +2367,131 @@ button {
   margin-top: 16px;
   color: var(--stone);
   font-size: var(--fs-small);
+}
+
+/* YouTube Shorts are vertical: a 4:5 frame keeps cards from towering over their row */
+.video--short {
+  aspect-ratio: 4 / 5;
+}
+
+.story-card--video .video {
+  margin-bottom: 4px;
+}
+
+/* A video hosted elsewhere (Instagram): no thumbnail available, so a calm dark poster */
+.video--external {
+  background:
+    radial-gradient(circle at 50% 42%, rgb(189 49 49 / 0.35), transparent 60%),
+    var(--ink);
+}
+
+/* Instagram post with its own image: square, so the text on the card is never cropped */
+.video--square {
+  aspect-ratio: 1 / 1;
+}
+
+.video--post {
+  background: #E8E3DD;
+  transition: box-shadow 300ms var(--ease), transform 300ms var(--ease);
+}
+
+.video--post picture {
+  display: block;
+  height: 100%;
+}
+
+.video--post:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
+}
+
+.video__badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(18 18 18 / .72);
+  color: var(--paper);
+  font-size: .8125rem;
+  font-weight: 600;
+  transition: background-color 200ms var(--ease);
+}
+
+.video--post:hover .video__badge {
+  background: var(--red);
+}
+
+/* Instagram photo post: a large outline icon in place of the play button */
+.video__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 7vw, 84px);
+  height: clamp(60px, 7vw, 84px);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  box-shadow: 0 0 0 2px var(--paper);
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms var(--ease);
+}
+
+.video:hover .video__icon {
+  background: var(--red-dark);
+}
+
+.video__source {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.video-grid {
+  display: grid;
+  gap: 40px;
+}
+
+.video-grid__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.video__label {
+  margin: 16px 0 4px;
+  color: var(--red);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.video__title {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.video-grid + .video__caption {
+  margin-top: 40px;
+}
+
+@media (min-width: 48rem) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
 }
 
 
@@ -2313,16 +2694,30 @@ html:not(.js) .stories__filters {
   display: none;
 }
 
+/* A grid, read left to right; cards in a row share one height */
 .stories {
-  column-gap: var(--column-gap);
+  display: grid;
+  gap: var(--column-gap);
+  align-items: stretch;
 }
 
 .story-card {
-  margin: 0 0 var(--column-gap);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
   padding: clamp(24px, 2.4vw, 32px);
   border-radius: var(--radius);
   background: var(--blush);
-  break-inside: avoid;
+}
+
+.story-card[hidden] {
+  display: none;
+}
+
+/* Name and photo sit at the bottom, so they line up across a row */
+.story-card .quote__author {
+  margin-top: auto;
+  padding-top: 24px;
 }
 
 .story-card__mark {
@@ -2358,6 +2753,21 @@ html:not(.js) .stories__filters {
   list-style: none;
 }
 
+/* Link to where the client first shared her words, e.g. an Instagram post */
+.story-card__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.story-card__source span {
+  border-bottom: 1px solid currentColor;
+}
+
 .story-card__more summary::-webkit-details-marker {
   display: none;
 }
@@ -2371,7 +2781,6 @@ html:not(.js) .stories__filters {
 }
 
 .story-card .quote__author {
-  margin-top: 24px;
   gap: 12px;
 }
 
@@ -2382,13 +2791,13 @@ html:not(.js) .stories__filters {
 
 @media (min-width: 40rem) {
   .stories {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 64rem) {
   .stories:has(> :nth-child(4)) {
-    column-count: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2673,7 +3082,8 @@ html:not(.js) .stories__filters {
    ------------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .js .timeline__line {
+  .js .timeline__line,
+  .video--post:hover {
     transform: none;
   }
 }

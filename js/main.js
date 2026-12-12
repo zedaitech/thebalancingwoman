@@ -16,6 +16,7 @@ const CONFIG = {
     youtube: 'https://www.youtube.com/@thebalancingwoman',
     linkedin: 'https://in.linkedin.com/in/hamsikha-arun',
     facebook: 'https://www.facebook.com/share/1CNFcZLKkU/',
+    x: 'https://x.com/yogahamsia',
     // Replace with the Google Business Profile link once it is available
     googleBusiness: 'https://www.google.com/maps/search/?api=1&query=YogaHamsia%20Bengaluru',
   },
@@ -309,9 +310,11 @@ function initVideo() {
       iframe.title = link.dataset.videoTitle;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
+      // YouTube refuses to play (error 153) when the embed doesn't say which site it is on
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
       const frame = document.createElement('div');
-      frame.className = 'video';
+      frame.className = link.className; // keeps shape modifiers such as video--short
       frame.append(iframe);
       link.replaceWith(frame);
       iframe.focus();
@@ -465,6 +468,39 @@ function initMoment() {
 }
 
 /* ==========================================================================
+   Lightbox: <a href="image.webp" data-lightbox> opens the image full size.
+   Without JS (or without <dialog>), the link simply opens the image.
+   ========================================================================== */
+
+function initLightbox() {
+  const links = document.querySelectorAll('[data-lightbox]');
+  if (!links.length || typeof HTMLDialogElement !== 'function') return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close">&times;</button><img alt="">';
+  document.body.append(dialog);
+
+  const img = dialog.querySelector('img');
+  dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
+  // A click on the dark backdrop (outside the image) closes it
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const source = link.closest('.badge-card')?.querySelector('img') || link.querySelector('img');
+      img.src = link.href;
+      img.alt = source ? source.alt : '';
+      dialog.showModal();
+    });
+  });
+}
+
+/* ==========================================================================
    Start
    ========================================================================== */
 
@@ -481,3 +517,4 @@ initFilters();
 initEnquiryBuilder();
 initStages();
 initMoment();
+initLightbox();

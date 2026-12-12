@@ -59,7 +59,7 @@
         "name": "What if I miss a class?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Message me on WhatsApp as soon as you can, and I’ll let you know your options."
+          "text": "Recorded session will be provided for practice."
         }
       },
       {
@@ -106,12 +106,15 @@
     <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8L10 9.2Z"/></symbol>
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5c0-1.8 1.2-3 2.8-3s2.7 1.2 2.7 3V17"/></symbol>
     <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14.2 21v-7.8h2.9l.5-3.5h-3.4V7.7c0-1 .5-1.7 1.8-1.7h1.7V3.1c-.6-.1-1.4-.1-2.2-.1-2.7 0-4.4 1.6-4.4 4.3v2.4H7.7v3.5h2.9V21"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4h4.3L20 20h-4.3L4 4Z"/><path d="M19.5 4l-6.6 7.5M11.1 12.5 4.5 20"/></symbol>
   </svg>
 
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html" aria-label="The Balancing Woman, home">
+      <a class="site-header__logo" href="index.html" aria-label="The Balancing Woman and YogaHamsia, home">
         <img src="assets/logo-tbw-horizontal.svg" width="1413" height="402" alt="">
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <img class="site-header__partner" src="assets/logo-yogahamsia.png" width="624" height="660" alt="">
       </a>
 
       <nav class="nav" id="site-menu" data-menu aria-label="Main">
@@ -303,8 +306,8 @@
         <div class="offering__media" data-reveal>
           <figure class="frame">
             <picture class="photo">
-              <source type="image/webp" srcset="assets/photos/corporate-640.webp 640w, assets/photos/corporate-1024.webp 1024w" sizes="(min-width: 48rem) 38vw, 100vw">
-              <img src="assets/photos/corporate.jpg" width="1024" height="925" alt="Hamsikha in warrior pose with her arms outstretched, in front of a window." loading="lazy" decoding="async">
+              <source type="image/webp" srcset="assets/photos/corporate_wellness.png 640w, assets/photos/corporate_wellness.png 1024w" sizes="(min-width: 48rem) 38vw, 100vw">
+              <img src="assets/photos/corporate_wellness.png" width="1024" height="925" alt="Hamsikha in warrior pose with her arms outstretched, in front of a window." loading="lazy" decoding="async">
             </picture>
           </figure>
         </div>
@@ -419,7 +422,7 @@
           </details>
           <details class="faq__item">
             <summary class="faq__question">What if I miss a class?</summary>
-            <p class="faq__answer">Message me on WhatsApp as soon as you can, and I’ll let you know your options.</p>
+            <p class="faq__answer">Recorded session will be provided for practice.</p>
           </details>
           <details class="faq__item">
             <summary class="faq__question">Do you offer 1:1 sessions?</summary>
@@ -451,7 +454,7 @@
     <div class="container">
       <div class="grid site-footer__grid">
         <div class="site-footer__brand">
-          <a class="site-footer__logo" href="index.html" aria-label="The Balancing Woman, home">
+          <a class="site-footer__logo" href="index.html" aria-label="The Balancing Woman and YogaHamsia, home">
             <img src="assets/logo-tbw-inverted.svg" width="590" height="600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="site-footer__mission">Yoga and honest conversation, to help women feel steady in their own health.</p>
@@ -475,23 +478,24 @@
             <li><a class="site-footer__social" href="https://www.youtube.com/@thebalancingwoman" data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
             <li><a class="site-footer__social" href="https://in.linkedin.com/in/hamsikha-arun" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg></a></li>
             <li><a class="site-footer__social" href="https://www.facebook.com/share/1CNFcZLKkU/" data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"/></svg></a></li>
+            <li><a class="site-footer__social" href="https://x.com/yogahamsia" data-social="x" target="_blank" rel="noopener" aria-label="X"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></a></li>
           </ul>
           <ul>
-            <li><a class="draw-link" href="https://wa.me/919482348005" data-whatsapp target="_blank" rel="noopener"><span>WhatsApp +91 94823 48005</span></a></li>
+            <li><a class="draw-link" href="https://wa.me/919482348005" data-whatsapp target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a></li>
             <li><a class="draw-link" href="mailto:yogahamsia@gmail.com" data-email><span>yogahamsia@gmail.com</span></a></li>
           </ul>
         </div>
 
         <div class="site-footer__location">
-          <h2 class="site-footer__heading">Find us</h2>
+          <!-- <h2 class="site-footer__heading">Find us</h2>
           <p class="site-footer__place">Bengaluru, India · Classes online</p>
           <iframe class="site-footer__map" src="https://www.google.com/maps?q=Bengaluru,+India&amp;z=11&amp;output=embed" width="400" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Bengaluru, India"></iframe>
-          <a class="draw-link" href="https://www.google.com/maps/search/?api=1&amp;query=YogaHamsia%20Bengaluru" data-social="googleBusiness" target="_blank" rel="noopener"><span>Find YogaHamsia on Google</span></a>
+          <a class="draw-link" href="https://www.google.com/maps/search/?api=1&amp;query=YogaHamsia%20Bengaluru" data-social="googleBusiness" target="_blank" rel="noopener"><span>Find YogaHamsia on Google</span></a> -->
         </div>
       </div>
 
       <div class="site-footer__base">
-        <p class="site-footer__podcast">The Balancing Woman Podcast is launching soon.</p>
+        <!-- <p class="site-footer__podcast">The Balancing Woman Podcast is launching soon.</p> -->
         <p>© <span data-year>2026</span> The Balancing Woman</p>
         <p class="site-footer__credit">Designed &amp; developed by <a class="draw-link" href="https://zedai.tech" target="_blank" rel="noopener"><span>Zed Labs</span></a></p>
       </div>

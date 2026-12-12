@@ -57,12 +57,15 @@
     <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8L10 9.2Z"/></symbol>
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5c0-1.8 1.2-3 2.8-3s2.7 1.2 2.7 3V17"/></symbol>
     <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14.2 21v-7.8h2.9l.5-3.5h-3.4V7.7c0-1 .5-1.7 1.8-1.7h1.7V3.1c-.6-.1-1.4-.1-2.2-.1-2.7 0-4.4 1.6-4.4 4.3v2.4H7.7v3.5h2.9V21"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4h4.3L20 20h-4.3L4 4Z"/><path d="M19.5 4l-6.6 7.5M11.1 12.5 4.5 20"/></symbol>
   </svg>
 
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html" aria-label="The Balancing Woman, home">
+      <a class="site-header__logo" href="index.html" aria-label="The Balancing Woman and YogaHamsia, home">
         <img src="assets/logo-tbw-horizontal.svg" width="1413" height="402" alt="">
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <img class="site-header__partner" src="assets/logo-yogahamsia.png" width="624" height="660" alt="">
       </a>
 
       <nav class="nav" id="site-menu" data-menu aria-label="Main">
@@ -102,10 +105,96 @@
         <div class="chip-row stories__filters" role="group" aria-label="Filter stories by session type" data-filters="stories">
           <button class="chip chip--action" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="chip chip--action" type="button" data-filter="prenatal" aria-pressed="false">Prenatal</button>
+          <button class="chip chip--action" type="button" data-filter="postnatal" aria-pressed="false">Postnatal</button>
           <button class="chip chip--action" type="button" data-filter="general" aria-pressed="false">General</button>
         </div>
         <p class="visually-hidden" data-filter-status="stories" aria-live="polite"></p>
         <div class="stories" id="stories">
+          <figure class="story-card story-card--video" data-category="general">
+            <a class="video video--square video--post" href="https://www.instagram.com/p/C6WbeUcMEEq/" target="_blank" rel="noopener" aria-label="Read Prabha’s testimonial on Instagram (opens in a new tab)">
+              <picture><source type="image/webp" srcset="assets/photos/story-prabha.webp"><img src="assets/photos/story-prabha.jpg" width="800" height="800" alt="Prabha’s testimonial card: online classes changed her mind about yoga at home." loading="lazy" decoding="async"></picture>
+              <span class="video__badge"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg>Read on Instagram</span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Prabha</span>
+                <span class="quote__session">Online classes · Instagram post</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="general">
+            <a class="video video--square video--post" href="https://www.instagram.com/p/C27jtCLvVwZ/?img_index=2" target="_blank" rel="noopener" aria-label="Read Aparna’s message on Instagram (opens in a new tab)">
+              <picture><source type="image/webp" srcset="assets/photos/story-aparna.webp"><img src="assets/photos/story-aparna.jpg" width="800" height="800" alt="Aparna’s testimonial card about restarting her yoga practice with Hamsikha." loading="lazy" decoding="async"></picture>
+              <span class="video__badge"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg>Read on Instagram</span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Aparna</span>
+                <span class="quote__session">Online classes · Instagram post</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="general">
+            <a class="video video--square video--post" href="https://www.instagram.com/p/C8tPuTJve3j/" target="_blank" rel="noopener" aria-label="Read Shiva’s message on Instagram (opens in a new tab)">
+              <picture><source type="image/webp" srcset="assets/photos/story-shiva.webp"><img src="assets/photos/story-shiva.jpg" width="800" height="800" alt="Shiva Sood’s testimonial card about her period pain easing after two months of practice." loading="lazy" decoding="async"></picture>
+              <span class="video__badge"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg>Read on Instagram</span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Shiva</span>
+                <span class="quote__session">Online classes · Instagram post</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="prenatal">
+            <a class="video video--square video--post" href="https://www.instagram.com/p/DLWg_LQpY3W/" target="_blank" rel="noopener" aria-label="Read Shilpa’s message on Instagram (opens in a new tab)">
+              <picture><source type="image/webp" srcset="assets/photos/story-shilpa.webp"><img src="assets/photos/story-shilpa.jpg" width="800" height="800" alt="Shilpa’s testimonial card about prenatal yoga classes from her second trimester." loading="lazy" decoding="async"></picture>
+              <span class="video__badge"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg>Read on Instagram</span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Shilpa</span>
+                <span class="quote__session">Prenatal yoga · Instagram post</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="general">
+            <a class="video video--square video--post" href="https://www.instagram.com/tv/CgMYmWQFyFi/" target="_blank" rel="noopener" aria-label="Watch Pooja Kamath’s video story on Instagram (opens in a new tab)">
+              <picture><source type="image/webp" srcset="assets/photos/story-pooja.webp"><img src="assets/photos/story-pooja.jpg" width="800" height="800" alt="" loading="lazy" decoding="async"></picture>
+              <span class="video__play"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+              <span class="video__badge"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg>Watch on Instagram</span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Pooja Kamath</span>
+                <span class="quote__session">General wellness, Hyderabad · Video story</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="prenatal">
+            <a class="video video--short" href="https://www.youtube.com/shorts/39sd1Ky8h1Q" data-video="39sd1Ky8h1Q" data-video-title="Swathi USA Testimony" target="_blank" rel="noopener" aria-label="Play video: Swathi’s prenatal yoga story">
+              <img src="https://i.ytimg.com/vi/39sd1Ky8h1Q/oar2.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+              <span class="video__play"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Swathi</span>
+                <span class="quote__session">Prenatal yoga, USA · Video story</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card story-card--video" data-category="prenatal">
+            <a class="video video--short" href="https://www.youtube.com/shorts/JwPnRaplfVg" data-video="JwPnRaplfVg" data-video-title="Yasha UAE Testimony" target="_blank" rel="noopener" aria-label="Play video: Yasha’s prenatal yoga story">
+              <img src="https://i.ytimg.com/vi/JwPnRaplfVg/oar2.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+              <span class="video__play"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+            </a>
+            <figcaption class="quote__author">
+              <span>
+                <span class="quote__name">Yasha</span>
+                <span class="quote__session">Prenatal yoga, UAE · Video story</span>
+              </span>
+            </figcaption>
+          </figure>
           <figure class="story-card" data-category="prenatal">
             <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
             <blockquote class="story-card__quote"><p>“From the time I tested positive, I wanted to make sure I followed a healthy and active lifestyle. I was never really an exercise or yoga person. I came across YogaHamsia, who also happens to be my schoolmate and decided to join her prenatal yoga classes.</p><details class="story-card__more"><summary><span>Read Rachana’s full story</span></summary><p>I’m genuinely so happy that I made that decision. The way you conducted the classes was wonderful and made such a difference throughout my pregnancy. The affirmations, carefully planned asanas, different breathing techniques for different stages and situations and especially the sessions on pregnancy and labour were incredibly helpful and reassuring.</p><p>My pregnancy was very smooth throughout and my delivery was even smoother and I truly believe the preparation and confidence I gained through your classes played a big part in that.</p><p>Thank you so much for being there through such an important phase of my life and for making my pregnancy journey healthier, calmer and more positive. I’m so grateful to have had not just a wonderful yoga instructor but also a friend guiding me through this beautiful journey.</p><p>Highly recommend you to every mom-to-be! So proud of you and the wonderful work you’re doing!”</p></details></blockquote>
@@ -125,6 +214,97 @@
               <span>
                 <span class="quote__name">Sneha</span>
                 <span class="quote__session">Online classes, Bengaluru</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="general">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“It’s been a lovely experience restarting my yoga after so many years with you now… Despite the sessions being online, I never felt I was missing out on anything.</p><details class="story-card__more"><summary><span>Read Dr Shobana’s full story</span></summary><p>You have always been there to answer any queries promptly… I do appreciate your constant guidance, support and encouragement as well!! Looking forward to continuing these classes with you.”</p></details></blockquote>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-shobana.webp"><img src="assets/photos/client-shobana.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Dr Shobana Mallya</span>
+                <span class="quote__session">Specialist Ophthalmologist · Online classes, Abu Dhabi, UAE</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="general">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“Due to Covid-19 and working from home, my physical activities were reduced. I had asthma and PCOD. I decided to start physical activities, and that is when I came across your page and decided to join YogaHamsia.</p><details class="story-card__more"><summary><span>Read Swathi’s full story</span></summary><p>She concentrates on every student and makes sure that they are following the instructions properly. If any of us have any doubts on a posture, she is always there to help us. Not only during class hours: tell her you have back pain or muscle cramps, and she will suggest yoga asanas that help heal or relax the muscles or that particular part of the body.</p><p>In a week, each day she teaches us different forms:<br>Monday: hip strengthening asanas<br>Tuesday: leg strengthening asanas<br>Thursday: overall body strengthening asanas<br>Friday: my favourite, Surya Namaskar and meditation practice.</p><p>Meditation classes have helped me a lot to overcome my asthma, and I see a lot of changes in my lifestyle.</p><p>Thank you for your constant guidance and support, YogaHamsia.”</p></details></blockquote>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-swathi.webp"><img src="assets/photos/client-swathi.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Swathi Harish</span>
+                <span class="quote__session">Online classes, Bengaluru</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="prenatal">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“I am extremely happy that I started training sessions with Hamsikha. She is an amazing coach, very professional, well-experienced, and has a deep knowledge of yoga.</p><details class="story-card__more"><summary><span>Read Manavi’s full story</span></summary><p>She always ensures that I do each asana with the correct posture and pushes me to achieve the right one. I have noticed several changes in my mood, energy, stamina, flexibility, and a better thyroid profile since I started the classes with her guidance. I love her discipline, time management, well-planned sessions and execution.</p><p>I highly recommend Hamsikha. Thank you for being my yoga teacher.”</p></details></blockquote>
+            <a class="story-card__source" href="https://www.instagram.com/p/CwxRgS_vSqr/" target="_blank" rel="noopener"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg><span>See her on Instagram</span></a>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-manavi.webp"><img src="assets/photos/client-manavi.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Manavi B S</span>
+                <span class="quote__session">Quality Assurance Manager (Food Technologist) · Prenatal yoga, Rotterdam, Netherlands</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="general">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote">“It’s been nearly 2 months since I started and it’s been great! The instructions are very clear and the feedback on every posture is promptly given. I love the variety of asanas in the sessions; it makes them very interesting. The sessions leave a happy feeling in both mind and body, and this is the greatest benefit. Looking forward to the continued journey in wellness with YogaHamsia.”</blockquote>
+            <a class="story-card__source" href="https://www.instagram.com/p/C1TrZUYv3-1/" target="_blank" rel="noopener"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg><span>See her message on Instagram</span></a>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-sunaina.webp"><img src="assets/photos/client-sunaina.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Sunaina Prasad</span>
+                <span class="quote__session">Business Analyst · Online classes, Sydney, Australia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="postnatal">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“I’m a postpartum mother who had back and spine stiffness every single day, and mental wellness was a roller-coaster. After joining YogaHamsia online sessions, the back stiffness is totally gone and my body feels really lighter and flexible.</p><details class="story-card__more"><summary><span>Read Krithika’s full story</span></summary><p>Also, emotionally I feel stable (even though that’s difficult with a toddler at home 😄).</p><p>As a new mother, finding me-time isn’t easy, and after joining the sessions I’ve learnt to prioritise self-care a little while managing my toddler. My boy also makes the sessions more fun, popping on and off camera!</p><p>Hamsikha’s guidance is so calm and steady, and the personal attention she gives each student is really appreciable. I would surely recommend her to all new mommies for their recovery.”</p></details></blockquote>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-krithika.webp"><img src="assets/photos/client-krithika.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Krithika</span>
+                <span class="quote__session">Postnatal yoga, Chennai, Tamil Nadu</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="postnatal">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“Being a new mother, a year after giving birth, I was diagnosed with PCOD and irregular periods. I was very worried about it, with anxiety and mood swings.</p><p>Yoga is really a miracle for me, because after a month of joining the sessions my cycles became regular 😊 I feel really happy.</p><details class="story-card__more"><summary><span>Read Radhika’s full story</span></summary><p>Hamsikha is a very good yoga trainer. We can easily do the asanas through her online sessions, and save the travel time to studios.”</p></details></blockquote>
+            <a class="story-card__source" href="https://www.instagram.com/p/C5sR5lVsFVo/" target="_blank" rel="noopener"><svg class="icon icon--small" aria-hidden="true"><use href="#icon-instagram"/></svg><span>See her message on Instagram</span></a>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-radhika.webp"><img src="assets/photos/client-radhika.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Radhika</span>
+                <span class="quote__session">Postnatal yoga, Mangaluru, Karnataka</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="general">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“I had been doing exercises for a long time, but I gained real flexibility, and that too online, only after joining YogaHamsia. It also helped to regulate my periods.</p><details class="story-card__more"><summary><span>Read Shruti’s full story</span></summary><p>Thank you, Hamsikha, for guiding me through the asanas and monitoring with knowledge. Your corrections to the poses made me realise that even I can do those asanas.</p><p>I thoroughly enjoyed the classes, as I would feel calm and relaxed. I will resume as soon as possible.”</p></details></blockquote>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-shruti.webp"><img src="assets/photos/client-shruti.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Shruti Hande</span>
+                <span class="quote__session">Online classes, Bengaluru</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="story-card" data-category="general">
+            <svg class="icon story-card__mark" aria-hidden="true"><use href="#icon-quote"/></svg>
+            <blockquote class="story-card__quote"><p>“I have been taking yoga classes from Hamsikha for the past 2 months and it’s going great. She’s a true professional. What I love most about her teaching is the way she pushes me to try all the poses without putting too much pressure.</p><details class="story-card__more"><summary><span>Read Sahana’s full story</span></summary><p>So at the end of the day, I feel like I have had a full body workout. She’s always alert and never misses gently correcting any mistakes. It has helped me master most of the asanas.</p><p>She’s very dedicated and highly motivating. She makes sure that every muscle in the body gets the attention it needs through the week. I can notice a huge difference in my body lately: it’s more flexible and strong.</p><p>Taking this opportunity, I would like to thank my yoga instructor for her dedication, encouragement, time and effort. Yoga is a wonderful experience. I look forward to learning more challenging asanas in the future.”</p></details></blockquote>
+            <figcaption class="quote__author">
+              <picture class="quote__photo"><source type="image/webp" srcset="assets/photos/client-sahana.webp"><img src="assets/photos/client-sahana.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></picture>
+              <span>
+                <span class="quote__name">Sahana</span>
+                <span class="quote__session">Online classes, UAE</span>
               </span>
             </figcaption>
           </figure>
@@ -173,7 +353,7 @@
     <div class="container">
       <div class="grid site-footer__grid">
         <div class="site-footer__brand">
-          <a class="site-footer__logo" href="index.html" aria-label="The Balancing Woman, home">
+          <a class="site-footer__logo" href="index.html" aria-label="The Balancing Woman and YogaHamsia, home">
             <img src="assets/logo-tbw-inverted.svg" width="590" height="600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="site-footer__mission">Yoga and honest conversation, to help women feel steady in their own health.</p>
@@ -197,23 +377,24 @@
             <li><a class="site-footer__social" href="https://www.youtube.com/@thebalancingwoman" data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
             <li><a class="site-footer__social" href="https://in.linkedin.com/in/hamsikha-arun" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg></a></li>
             <li><a class="site-footer__social" href="https://www.facebook.com/share/1CNFcZLKkU/" data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"/></svg></a></li>
+            <li><a class="site-footer__social" href="https://x.com/yogahamsia" data-social="x" target="_blank" rel="noopener" aria-label="X"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></a></li>
           </ul>
           <ul>
-            <li><a class="draw-link" href="https://wa.me/919482348005" data-whatsapp target="_blank" rel="noopener"><span>WhatsApp +91 94823 48005</span></a></li>
+            <li><a class="draw-link" href="https://wa.me/919482348005" data-whatsapp target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a></li>
             <li><a class="draw-link" href="mailto:yogahamsia@gmail.com" data-email><span>yogahamsia@gmail.com</span></a></li>
           </ul>
         </div>
 
         <div class="site-footer__location">
-          <h2 class="site-footer__heading">Find us</h2>
+          <!-- <h2 class="site-footer__heading">Find us</h2>
           <p class="site-footer__place">Bengaluru, India · Classes online</p>
           <iframe class="site-footer__map" src="https://www.google.com/maps?q=Bengaluru,+India&amp;z=11&amp;output=embed" width="400" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Bengaluru, India"></iframe>
-          <a class="draw-link" href="https://www.google.com/maps/search/?api=1&amp;query=YogaHamsia%20Bengaluru" data-social="googleBusiness" target="_blank" rel="noopener"><span>Find YogaHamsia on Google</span></a>
+          <a class="draw-link" href="https://www.google.com/maps/search/?api=1&amp;query=YogaHamsia%20Bengaluru" data-social="googleBusiness" target="_blank" rel="noopener"><span>Find YogaHamsia on Google</span></a> -->
         </div>
       </div>
 
       <div class="site-footer__base">
-        <p class="site-footer__podcast">The Balancing Woman Podcast is launching soon.</p>
+        <!-- <p class="site-footer__podcast">The Balancing Woman Podcast is launching soon.</p> -->
         <p>© <span data-year>2026</span> The Balancing Woman</p>
         <p class="site-footer__credit">Designed &amp; developed by <a class="draw-link" href="https://zedai.tech" target="_blank" rel="noopener"><span>Zed Labs</span></a></p>
       </div>

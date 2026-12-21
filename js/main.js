@@ -347,6 +347,13 @@ function initFilters() {
         status.textContent = `Showing ${shown} ${shown === 1 ? 'story' : 'stories'}: ${chip.textContent.trim()}`;
       });
     });
+
+    // A link such as testimonials.html#general opens with that filter on
+    const preset = chips.find((chip) => location.hash === `#${chip.dataset.filter}`);
+    if (preset) {
+      preset.click();
+      group.scrollIntoView();
+    }
   });
 }
 

@@ -3737,3 +3737,67 @@ html:not(.js) .stages__rail {
     animation: soft-rise 600ms var(--ease) backwards;
   }
 }
+
+
+/* Sessions: a row of client testimonials under each category
+   ------------------------------------------------------------------------ */
+
+.offering__stories {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.offering__stories-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: clamp(28px, 3vw, 40px);
+  margin-bottom: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.offering__stories-head .offering__label {
+  margin: 0;
+}
+
+.offering__stories-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.offering__stories-more:hover {
+  color: var(--red-dark);
+  text-decoration: underline;
+}
+
+.offering__stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.offering__story-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.0625rem, 1.02rem + 0.25vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.offering__story .quote__author {
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.offering__story .quote__photo img {
+  width: 48px;
+  height: 48px;
+}
